@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+  SafeAreaView,
   View,
   Text,
   StyleSheet,
@@ -52,7 +53,7 @@ export default function MenuItemDetailScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {menuItem && restaurant ? (
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <View style={styles.content}>
@@ -114,7 +115,7 @@ export default function MenuItemDetailScreen() {
           </Text>
         </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -126,7 +127,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     padding: 20,
-    paddingTop: 60,
   },
   content: {
     backgroundColor: "#FFFFFF",

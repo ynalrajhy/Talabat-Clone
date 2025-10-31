@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  SafeAreaView,
   View,
   Text,
   StyleSheet,
@@ -27,7 +28,7 @@ export default function HomeScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Restaurants</Text>
         <TouchableOpacity
@@ -50,7 +51,7 @@ export default function HomeScreen() {
           />
         ))}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -61,7 +62,6 @@ const styles = StyleSheet.create({
   },
   header: {
     padding: 20,
-    paddingTop: 60,
     paddingBottom: 12,
   },
   title: {

@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  SafeAreaView,
   View,
   Text,
   StyleSheet,
@@ -57,19 +58,19 @@ export default function CartScreen() {
 
   if (!menuItem || !restaurant) {
     return (
-      <View style={styles.container}>
+      <SafeAreaView style={styles.container}>
         <Text style={styles.title}>Shopping Cart</Text>
         <View style={styles.errorContainer}>
           <Text style={styles.error}>
             {!menuItem ? "Menu item not found" : "Restaurant not found"}
           </Text>
         </View>
-      </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Shopping Cart</Text>
       <ScrollView
         style={styles.scrollView}
@@ -115,7 +116,7 @@ export default function CartScreen() {
           <Text style={styles.placeOrderButtonText}>Place Order</Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -129,7 +130,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#FF6B35",
     padding: 20,
-    paddingTop: 60,
   },
   scrollView: {
     flex: 1,

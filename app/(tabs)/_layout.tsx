@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import { Text, TouchableOpacity, Alert } from "react-native";
 
 export default function TabsLayout() {
   return (
@@ -29,6 +29,15 @@ export default function TabsLayout() {
         options={{
           title: "Home",
           tabBarIcon: () => <Text style={{ fontSize: 24 }}>🏠</Text>,
+          headerRight: () => (
+            <TouchableOpacity
+              onPress={() => Alert.alert("Location: Kuwait City")}
+            >
+              <Text style={{ color: "#FFFFFF", marginRight: 16 }}>
+                📍 Location
+              </Text>
+            </TouchableOpacity>
+          ),
         }}
       />
       <Tabs.Screen

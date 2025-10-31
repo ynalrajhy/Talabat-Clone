@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  SafeAreaView,
   View,
   Text,
   StyleSheet,
@@ -14,7 +15,7 @@ export default function OrdersScreen() {
   console.log("Past orders data:", pastOrders);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Order History</Text>
       <ScrollView
         style={styles.scrollView}
@@ -82,7 +83,7 @@ export default function OrdersScreen() {
           );
         })}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -96,7 +97,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#FF6B35",
     padding: 20,
-    paddingTop: 60,
   },
   scrollView: {
     flex: 1,

@@ -1,6 +1,6 @@
-import React from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useLayoutEffect } from "react";
+import { SafeAreaView, View, Text, StyleSheet, ScrollView } from "react-native";
+import { useLocalSearchParams, useRouter, useNavigation } from "expo-router";
 import { restaurants } from "../../data/restaurants";
 import { menuItems } from "../../data/menuItems";
 import MenuItemCard from "../../components/MenuItemCard";
@@ -8,6 +8,7 @@ import MenuItemCard from "../../components/MenuItemCard";
 export default function RestaurantDetailScreen() {
   const params = useLocalSearchParams();
   const router = useRouter();
+  const navigation = useNavigation();
   const id = params.id as string;
 
   console.log("RestaurantDetailScreen component rendered");
@@ -16,6 +17,16 @@ export default function RestaurantDetailScreen() {
 
   const restaurant = restaurants.find((r) => r.id === id);
   const restaurantMenuItems = menuItems.filter((item) => item.id);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: restaurant?.name || "",
+      headerStyle: {
+        backgroundColor: "#FF6B35",
+      },
+      headerTintColor: "#FFFFFF",
+    });
+  }, [navigation, restaurant]);
 
   console.log("Found restaurant:", restaurant);
   console.log("Menu items for restaurant:", restaurantMenuItems);
@@ -31,7 +42,7 @@ export default function RestaurantDetailScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {restaurant ? (
         <>
           <View style={styles.header}>
@@ -61,7 +72,7 @@ export default function RestaurantDetailScreen() {
       ) : (
         <Text style={styles.error}>Restaurant not found</Text>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -73,7 +84,6 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: "#FFFFFF",
     padding: 20,
-    paddingTop: 60,
     borderBottomWidth: 1,
     borderBottomColor: "#E0E0E0",
   },

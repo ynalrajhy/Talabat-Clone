@@ -1,11 +1,19 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useLayoutEffect } from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+} from "react-native";
+import { useLocalSearchParams, useRouter, useNavigation } from "expo-router";
 import { restaurants } from "../../../data/restaurants";
 
 export default function OrderTrackingScreen() {
   const params = useLocalSearchParams();
   const router = useRouter();
+  const navigation = useNavigation();
   const orderId = params.orderId as string;
   const restaurantId = params.restaurantId as string;
 
@@ -13,6 +21,17 @@ export default function OrderTrackingScreen() {
   console.log("Received params:", { orderId, restaurantId });
 
   const restaurant = restaurants.find((r) => r.id === restaurantId);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: `Order #${orderId}`,
+      headerRight: () => (
+        <TouchableOpacity onPress={() => Alert.alert("Calling support...")}>
+          <Text style={{ color: "#FFFFFF", marginRight: 16 }}>📞 Call</Text>
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation, orderId]);
 
   console.log("Found restaurant:", restaurant);
 
@@ -23,16 +42,16 @@ export default function OrderTrackingScreen() {
 
   if (!restaurant) {
     return (
-      <View style={styles.container}>
+      <SafeAreaView style={styles.container}>
         <View style={styles.errorContainer}>
           <Text style={styles.error}>Restaurant not found</Text>
         </View>
-      </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.content}>
         <Text style={styles.title}>Order Tracking</Text>
 
@@ -65,7 +84,7 @@ export default function OrderTrackingScreen() {
           <Text style={styles.viewOrdersButtonText}>View All Orders</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

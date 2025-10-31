@@ -1,5 +1,11 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 
 export default function WelcomeScreen() {
@@ -25,7 +31,7 @@ export default function WelcomeScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Welcome</Text>
       <Text style={styles.description}>
         Welcome to Talabat Clone! Start ordering your favorite meals.
@@ -55,7 +61,7 @@ export default function WelcomeScreen() {
           <Text style={styles.actionButtonText}>Profile 👤</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

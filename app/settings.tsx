@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { SafeAreaView, View, Text, StyleSheet, ScrollView } from "react-native";
 
 export default function SettingsScreen() {
   console.log("SettingsScreen component rendered");
@@ -23,7 +23,7 @@ export default function SettingsScreen() {
   console.log("Settings options:", settingsOptions);
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Settings</Text>
       <ScrollView
         style={styles.scrollView}
@@ -41,7 +41,7 @@ export default function SettingsScreen() {
           </View>
         ))}
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#FF6B35",
     padding: 20,
-    paddingTop: 60,
   },
   scrollView: {
     flex: 1,
